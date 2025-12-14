@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+        width: 100%;
+        height: 100vh;
+        background: #45556C;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .popup {
+        max-width: 450px;
+        background: #F8FAFC;
+        padding: 15px 30px;
+        text-align: center;
+        border-radius: 5px;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.1);
+        visibility: hidden;
+        transition: transform 0.4s, top 0.4s;
+    }
+
+    .open-popup  {
+        visibility: visible;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    h1 {
+        color: #18181B;
+    }
+
+    p {
+        margin-top: 5px;
+        color: #52525C;
+    }
+
+    button {
+        border: none;
+        cursor: pointer;
+    }
+    .click {
+        padding: 15px 30px;
+        border-radius: 5px;
+        font-size: 20px;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        font-weight: 300;
+    }
+
+    .close {
+        width: 100%;
+        height: 50px;
+        color: white;
+        background: #2B7FFF;
+        font-weight: 500;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+        .popup {
+            width: 350px;
+        }
+    }
+</style>
+<body>
+    
+    <div class="container">
+        <button class="click" onclick="openPopup()">Click</button>
+        <div class="popup" id="popup">
+            <h1>Thank You</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non quis nihil doloremque temporibus minus at quibusdam inventore excepturi deleniti hic odio quia praesentium culpa, distinctio quas nisi reprehenderit consequatur ipsum!</p>
+            <button class="close" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let popup = document.getElementById("popup");
+
+        function openPopup() {
+            popup.classList.add("open-popup");
+        }
+        function closePopup() {
+            popup.classList.remove("open-popup");
+        }
+    </script>
+</body>
+</html>
